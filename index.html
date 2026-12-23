@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KOMISARIS LIST: 500 Kontak PT per Paket, Mulai Rp35.000</title>
-<meta name="description" content="Punya skill website tapi bingung closing? Mulai dari daftar: 500 kontak PT per paket, Rp35.000. Bundle 5 sampai 30 paket lebih murah. PDF, CSV, TXT, ZIP dikirim ke email.">
+<meta name="description" content="Punya skill website, Google Maps, atau sosmed tapi bingung closing? Mulai dari daftar: 500 kontak PT per paket, Rp35.000. Bundle 5 sampai 30 paket lebih murah. PDF, CSV, TXT, ZIP dikirim ke email.">
 <meta name="theme-color" content="#f7f5ef">
 <meta property="og:title" content="KOMISARIS LIST: 500 Kontak PT per Paket">
-<meta property="og:description" content="Bukan skill yang kurang, tapi daftar. 500 kontak PT per paket, Rp70 per kontak. Bundle 5 sampai 30 paket lebih murah.">
+<meta property="og:description" content="Bukan skill yang kurang, tapi daftar. 500 kontak PT per paket, Rp70 per kontak. Untuk jualan website, Maps, dan sosmed. Bundle 5 sampai 30 paket lebih murah.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23122922'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='%23e8b93c' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -149,6 +149,12 @@ section{scroll-margin-top:96px}
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:22px;border-top:1px solid var(--line-strong);list-style:none;margin:0}
 .hero-meta li{display:flex;align-items:baseline;gap:8px;font-size:14px;color:var(--muted)}
 .hero-meta strong{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* batch strip */
+.batch-strip-wrap{width:min(var(--shell), calc(100% - 48px));margin:-34px auto 0;position:relative;z-index:4}
+.batch-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;background:var(--gold-soft);border:1.5px solid var(--ink);border-radius:999px;padding:11px 20px;font-size:13.5px;color:var(--gold-deep);box-shadow:3px 3px 0 var(--ink)}
+.batch-strip strong{color:var(--ink)}
+.batch-strip a{margin-left:auto;font-weight:700;color:var(--ink);text-underline-offset:3px;white-space:nowrap}
 
 /* receipt */
 .hero-art{position:relative;isolation:isolate;padding:8px 0 8px 8px}
@@ -500,6 +506,9 @@ details[open] summary .plus::after{opacity:0}
   .hero-actions .btn{width:100%}
   .hero-meta{gap:12px 20px}
   .hero-meta li{font-size:13px}
+  .batch-strip-wrap{width:calc(100% - 36px);margin-top:18px}
+  .batch-strip{border-radius:16px;font-size:12.5px;padding:10px 14px}
+  .batch-strip a{margin-left:0}
   .hero-art::before{inset:20px -6px 124px 14px}
   .receipt{padding:20px;box-shadow:6px 6px 0 var(--ink)}
   .receipt-no{font-size:34px}
@@ -549,6 +558,7 @@ details[open] summary .plus::after{opacity:0}
     </a>
     <nav class="nav" aria-label="Menu utama">
       <a href="#kenapa">Kenapa</a>
+      <a href="#layanan">Layanan</a>
       <a href="#kalkulator">Hitung</a>
       <a href="#bundle">Bundle</a>
       <a href="#pilih">Paket</a>
@@ -564,9 +574,9 @@ details[open] summary .plus::after{opacity:0}
   <section class="hero" id="atas">
     <div class="shell hero-grid">
       <div>
-        <p class="eyebrow">Kontak PT untuk yang jualan jasa website</p>
+        <p class="eyebrow">Kontak PT untuk vibe coder, AI closer, dan penjual jasa</p>
         <h1>Yang bikin kamu belum closing bukan skill. <span class="hl-gold">Tapi daftar.</span></h1>
-        <p class="hero-sub">Kamu bisa bikin website, landing page, sampai toko online. Tapi tiap buka chat, yang ada cuma percakapan lama. Yang kurang bukan kemampuanmu, tapi orang baru yang bisa kamu hubungi hari ini. Satu paket isi 500 kontak PT, Rp35.000, file langsung masuk email.</p>
+        <p class="hero-sub">Kamu bisa bikin website, landing page, sampai konten sosmed. Tapi tiap buka chat, yang ada cuma percakapan lama. Yang kurang bukan kemampuanmu, tapi orang baru yang bisa kamu hubungi hari ini. Satu paket isi 500 kontak PT dari arsip internal komisaris, Rp35.000, file langsung masuk email.</p>
         <div class="hero-actions">
           <a class="btn" href="https://lynk.id/marszye/en8jz3l0qk77/checkout" data-cta="hero" data-buy>Ambil paket 01 · Rp35.000 <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#bundle">Lihat bundle, lebih murah</a>
@@ -614,6 +624,11 @@ details[open] summary .plus::after{opacity:0}
     </div>
   </section>
 
+  <!-- BATCH -->
+  <div class="batch-strip-wrap">
+    <p class="batch-strip"><span><strong>Batch terakhir 21 Desember 2026.</strong> Data ditarik ulang tiap 30 hari. Batch berikutnya 20 Januari 2027.</span><a href="#layanan">Lihat 3 cara pakai</a></p>
+  </div>
+
   <!-- DIAGNOSIS -->
   <section class="sec bg-white" id="kenapa">
     <div class="shell">
@@ -640,6 +655,35 @@ details[open] summary .plus::after{opacity:0}
       </ol>
 
       <p class="diag-line">Portofolio sudah ada. Yang belum ada: <span class="hl-gold">daftar nama yang bisa kamu hubungi besok pagi.</span></p>
+    </div>
+  </section>
+
+  <!-- LAYANAN -->
+  <section class="sec bg-mint" id="layanan">
+    <div class="shell">
+      <p class="eyebrow gold">Satu daftar, tiga pintu</p>
+      <h2>Bukan cuma website. Ada tiga layanan yang bisa kamu jual dari daftar yang sama.</h2>
+      <p class="lede">Kontaknya dari arsip internal komisaris, bukan admin marketplace. Kamu bisa masuk lewat website, Google Maps, atau sosial media. Yang dihubungi tetap level perusahaan dan jalur keputusan.</p>
+
+      <ol class="diag">
+        <li>
+          <span class="diag-no">Pintu 1</span>
+          <h3>Website dan web app</h3>
+          <p>Untuk PT yang halamannya masih satu layar atau belum mobile. Jual halaman yang menerima permintaan penawaran, bukan cuma desain.</p>
+        </li>
+        <li>
+          <span class="diag-no">Pintu 2</span>
+          <h3>Google Business Profile</h3>
+          <p>Untuk PT dengan banyak cabang yang profil Maps-nya belum diklaim, fotonya sedikit, atau jam operasionalnya kosong.</p>
+        </li>
+        <li>
+          <span class="diag-no">Pintu 3</span>
+          <h3>Threads dan LinkedIn</h3>
+          <p>Bukan posting admin. Masuk lewat jalur komisaris dan pengambil keputusan, dengan pedoman dari 2.755 post akun bisnis.</p>
+        </li>
+      </ol>
+
+      <p class="diag-line wide">Satu daftar. Tiga pintu. <span class="hl-gold">Jaringan komisaris yang sama.</span></p>
     </div>
   </section>
 
@@ -1104,6 +1148,7 @@ details[open] summary .plus::after{opacity:0}
       <div>
         <h3>Halaman</h3>
         <ul>
+          <li><a href="#layanan">Layanan</a></li>
           <li><a href="#isi">Isi paket</a></li>
           <li><a href="#kalkulator">Kalkulator</a></li>
           <li><a href="#bundle">Bundle</a></li>
