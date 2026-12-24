@@ -14,14 +14,12 @@
   try { store = window.localStorage; } catch (e) {}
 
   function hit(key) {
-    if (!key) return;
+    if (!key || key.length < 3 || key.length > 64) return;
+    var url = API + encodeURIComponent(key);
     try {
-      var url = API + encodeURIComponent(key);
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon(url);
-      } else {
-        fetch(url, { keepalive: true, mode: "cors" }).catch(function () {});
-      }
+      // GET sederhana lewat Image: tidak butuh CORS, tidak dibatalkan saat pindah halaman
+      var img = new Image(1, 1);
+      img.src = url + "?t=" + Date.now();
     } catch (e) {}
   }
 
@@ -33,7 +31,7 @@
 
   // 1) pageview harian + total
   hit("d-" + tanggal);
-  hit("pv");
+  hit("pageview-total");
 
   // 2) pengunjung unik: sekali per browser per hari, plus total
   if (store) {
@@ -42,7 +40,7 @@
     try { sudah = store.getItem(kunci) === "1"; } catch (e) {}
     if (!sudah) {
       hit("dv-" + tanggal);
-      hit("uv");
+      hit("pengunjung-total");
       try { store.setItem(kunci, "1"); } catch (e) {}
     }
     // pernah datang di hari lain? hitung "pelanggan lama" vs baru
