@@ -41,17 +41,17 @@
     if (!sudah) {
       hit("dv-" + tanggal);
       hit("pengunjung-total");
+      // pernah datang di hari lain? kalau belum, dia pengunjung baru
+      var pernah = false;
+      try {
+        for (var i = 0; i < store.length; i++) {
+          var k = store.key(i);
+          if (k && k.indexOf("kl_v_") === 0 && k !== kunci) { pernah = true; break; }
+        }
+      } catch (e) {}
+      if (!pernah) hit("uv-baru");
       try { store.setItem(kunci, "1"); } catch (e) {}
     }
-    // pernah datang di hari lain? hitung "pelanggan lama" vs baru
-    var pernah = false;
-    try {
-      for (var i = 0; i < store.length; i++) {
-        var k = store.key(i);
-        if (k && k.indexOf("kl_v_") === 0 && k !== kunci) { pernah = true; break; }
-      }
-    } catch (e) {}
-    if (!pernah) hit("uv-baru");
   }
 
   // 3) jam (0-23) — untuk tahu jam ramai pengunjung
