@@ -31,7 +31,7 @@
 
   // 1) pageview harian + total
   hit("d-" + tanggal);
-  hit("pageview-total");
+  hit("total-pv");
 
   // 2) pengunjung unik: sekali per browser per hari, plus total
   if (store) {
@@ -40,7 +40,7 @@
     try { sudah = store.getItem(kunci) === "1"; } catch (e) {}
     if (!sudah) {
       hit("dv-" + tanggal);
-      hit("pengunjung-total");
+      hit("total-uv");
       // pernah datang di hari lain? kalau belum, dia pengunjung baru
       var pernah = false;
       try {
@@ -49,7 +49,7 @@
           if (k && k.indexOf("kl_v_") === 0 && k !== kunci) { pernah = true; break; }
         }
       } catch (e) {}
-      if (!pernah) hit("uv-baru");
+      if (!pernah) hit("total-baru");
       try { store.setItem(kunci, "1"); } catch (e) {}
     }
   }
