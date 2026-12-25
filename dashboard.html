@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Statistik Pengunjung — KOMISARIS LIST</title>
+<style>
+  :root { --ink:#14181f; --muted:#6b7280; --line:#e5e7eb; --bg:#f7f7f5; --accent:#0f766e; --accent2:#b45309; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font: 15px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing:-0.01em; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+  .kartu { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-bottom:18px; }
+  .grid .kartu b { display:block; font-size:28px; line-height:1.2; letter-spacing:-0.02em; }
+  .grid .kartu span { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .bar { display:flex; gap:8px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+  button { background:#fff; border:1px solid var(--line); border-radius:7px; padding:6px 12px;
+           font-size:13px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  button:hover { border-color:#9ca3af; }
+  h2 { font-size:15px; margin:26px 0 10px; }
+  .chart { display:flex; align-items:flex-end; gap:3px; height:150px; padding-top:6px; }
+  .chart .kolom { flex:1; display:flex; flex-direction:column; justify-content:flex-end;
+                  align-items:center; gap:2px; min-width:0; }
+  .chart .pv { width:100%; background:var(--accent); border-radius:2px 2px 0 0; min-height:1px; }
+  .chart .uv { width:100%; background:var(--accent2); border-radius:2px 2px 0 0; }
+  .kaki { display:flex; justify-content:space-between; color:var(--muted); font-size:11px; margin-top:6px; }
+  .legenda { display:flex; gap:16px; font-size:12px; color:var(--muted); margin-top:8px; }
+  .legenda i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .dua { display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+  .jalan { opacity:.55; }
+  .pesan { color:var(--muted); font-size:13px; padding:8px 0; }
+  @media (max-width: 700px) { .grid { grid-template-columns: repeat(2,1fr); } .dua { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Statistik Pengunjung — KOMISARIS LIST</h1>
+  <div class="sub" id="sub">memuat…</div>
+
+  <div class="grid">
+    <div class="kartu"><span>Pengunjung hari ini</span><b id="k-uv">–</b></div>
+    <div class="kartu"><span>Pageview hari ini</span><b id="k-pv">–</b></div>
+    <div class="kartu"><span>Total pengunjung</span><b id="k-tuv">–</b></div>
+    <div class="kartu"><span>Total pageview</span><b id="k-tpv">–</b></div>
+  </div>
+
+  <div class="bar">
+    <button data-hari="7">7 hari</button>
+    <button data-hari="14" class="on">14 hari</button>
+    <button data-hari="30">30 hari</button>
+    <button id="segarkan" style="margin-left:auto">Segarkan</button>
+  </div>
+
+  <div class="kartu">
+    <div class="chart" id="chart"></div>
+    <div class="kaki"><span id="awal"></span><span id="akhir"></span></div>
+    <div class="legenda">
+      <span><i style="background:var(--accent)"></i>Pageview</span>
+      <span><i style="background:var(--accent2)"></i>Pengunjung unik</span>
+    </div>
+  </div>
+
+  <h2>Ringkasan</h2>
+  <div class="kartu">
+    <table>
+      <tbody>
+        <tr><td>Total hari dengan kunjungan</td><td class="num" id="r-hari">–</td></tr>
+        <tr><td>Rata-rata pageview / hari</td><td class="num" id="r-pv">–</td></tr>
+        <tr><td>Rata-rata pengunjung unik / hari</td><td class="num" id="r-uv">–</td></tr>
+        <tr><td>Hari teramai</td><td class="num" id="r-puncak">–</td></tr>
+        <tr><td>Total klik CTA (semua waktu)</td><td class="num" id="r-cta">–</td></tr>
+        <tr><td>Pengunjung baru vs total</td><td class="num" id="r-baru">–</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="dua" style="margin-top:18px">
+    <div>
+      <h2 style="margin-top:0">Asal pengunjung</h2>
+      <div class="kartu"><table><tbody id="t-ref"><tr><td class="pesan">memuat…</td></tr></tbody></table></div>
+    </div>
+    <div>
+      <h2 style="margin-top:0">Halaman</h2>
+      <div class="kartu"><table><tbody id="t-hal"><tr><td class="pesan">memuat…</td></tr></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="dua" style="margin-top:18px">
+    <div>
+      <h2 style="margin-top:0">Klik tombol CTA</h2>
+      <div class="kartu"><table><tbody id="t-cta"><tr><td class="pesan">memuat…</td></tr></tbody></table></div>
+    </div>
+    <div>
+      <h2 style="margin-top:0">Jam ramai (WIB)</h2>
+      <div class="kartu"><table><tbody id="t-jam"><tr><td class="pesan">memuat…</td></tr></tbody></table></div>
+    </div>
+  </div>
+
+  <p class="pesan" style="margin-top:28px">
+    Sumber: counter publik Abacus (namespace <code>komisarislist.github.io</code>). Tidak ada cookie,
+    tidak ada data pribadi — hanya angka agregat.
+    <br><b>Pageview</b> = jumlah halaman dibuka (1 orang bisa lebih dari 1).
+    <b>Pengunjung unik</b> = 1 orang dihitung sekali per hari (per browser).
+    <b>Total</b> dihitung sejak 25 Des 2026 (hari tracker dipasang).
+  </p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "komisarislist.github.io";
+  var BASE = "https://abacus.jasoncameron.dev/get/" + NS + "/";
+  var hariIniBerapa = 14;
+  var TTL = 5 * 60 * 1000;          // cache 5 menit
+  var JENDELA_MS = 10000;           // Abacus: 30 req / 10 dtk per IP
+  var MAKS_PER_JENDELA = 26;        // Abacus: 30 req/10 dtk per IP
+  var MULAI = "2026-12-25";          // hari pertama tracker aktif (sebelum ini belum ada data)
+  var jejak = [];
+
+  // ---------- cache localStorage ----------
+  var cache = {};
+  try { cache = JSON.parse(localStorage.getItem("kl_dash") || "{}"); } catch (e) { cache = {}; }
+  function simpanCache() { try { localStorage.setItem("kl_dash", JSON.stringify(cache)); } catch (e) {} }
+
+  // ---------- antrean berjendela ----------
+  function antre() {
+    return new Promise(function (resolve) {
+      (function cek() {
+        var kini = Date.now();
+        jejak = jejak.filter(function (t) { return kini - t < JENDELA_MS; });
+        if (jejak.length < MAKS_PER_JENDELA) { jejak.push(kini); resolve(); }
+        else setTimeout(cek, 600);
+      })();
+    });
+  }
+
+  function get(key, paksa) {
+    var c = cache[key];
+    if (!paksa && c && Date.now() - c.t < TTL) return Promise.resolve(c.v);
+    return antre().then(function () { return fetch(BASE + encodeURIComponent(key)); })
+      .then(function (r) {
+        if (r.status === 429) return new Promise(function (res) { setTimeout(res, 2500); })
+          .then(function () { return get(key, true); });
+        return r.ok ? r.json().then(function (d) { return d && typeof d.value === "number" ? d.value : 0; }) : 0;
+      })
+      .then(function (n) { cache[key] = { v: n, t: Date.now() }; simpanCache(); return n; })
+      .catch(function () { return c ? c.v : 0; });
+  }
+
+  function tgl(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function singkat(s) { return s.slice(8, 10) + "/" + s.slice(5, 7); }
+  function angka(n) { return new Intl.NumberFormat("id-ID").format(n); }
+
+  function isiTabel(id, data, kosong) {
+    var el = document.getElementById(id);
+    if (!data.length) { el.innerHTML = '<tr><td class="pesan">' + kosong + '</td></tr>'; return; }
+    el.innerHTML = data.map(function (r) {
+      return '<tr><td>' + r[0] + '</td><td class="num">' + angka(r[1]) + '</td></tr>';
+    }).join("");
+  }
+
+  function gambar(seri) {
+    var maks = Math.max.apply(null, seri.map(function (r) { return Math.max(r.pv, r.uv); }).concat([1]));
+    document.getElementById("chart").innerHTML = seri.map(function (r) {
+      return '<div class="kolom" title="' + r.tgl + ' · PV ' + r.pv + ' · unik ' + r.uv + '">' +
+             '<div class="uv" style="height:' + Math.round(r.uv / maks * 132) + 'px"></div>' +
+             '<div class="pv" style="height:' + Math.round(r.pv / maks * 132) + 'px"></div></div>';
+    }).join("");
+    document.getElementById("awal").textContent = seri.length ? singkat(seri[0].tgl) : "";
+    document.getElementById("akhir").textContent = seri.length ? singkat(seri[seri.length - 1].tgl) : "";
+  }
+
+  function muat(paksa) {
+    var tombol = document.querySelectorAll("[data-hari]");
+    for (var i = 0; i < tombol.length; i++) tombol[i].classList.toggle("on", +tombol[i].dataset.hari === hariIniBerapa);
+    document.getElementById("sub").textContent = "memuat " + hariIniBerapa + " hari…";
+
+    var hari = [];
+    var kini = new Date();
+    for (var j = hariIniBerapa - 1; j >= 0; j--) {
+      var s2 = tgl(new Date(kini.getFullYear(), kini.getMonth(), kini.getDate() - j));
+      if (s2 >= MULAI) hari.push(s2);
+    }
+
+    // 1) grafik harian dulu (paling penting)
+    var seriTugas = hari.map(function (s) {
+      return Promise.all([get("d-" + s, paksa), get("dv-" + s, paksa)]).then(function (v) {
+        return { tgl: s, pv: v[0], uv: v[1] };
+      });
+    });
+
+    Promise.all([
+      Promise.all(seriTugas),
+      get("total-pv", paksa), get("total-uv", paksa),
+      get("cta-semua", paksa), get("total-baru", paksa)
+    ]).then(function (hasil) {
+      var seri = hasil[0];
+      var tpv = hasil[1], tuv = hasil[2], tcta = hasil[3], baru = hasil[4];
+
+      gambar(seri);
+      var akhir = seri[seri.length - 1] || { pv: 0, uv: 0 };
+      document.getElementById("k-uv").textContent = angka(akhir.uv);
+      document.getElementById("k-pv").textContent = angka(akhir.pv);
+      document.getElementById("k-tuv").textContent = angka(tuv);
+      document.getElementById("k-tpv").textContent = angka(tpv);
+      document.getElementById("sub").textContent = "Diperbarui " + new Date().toLocaleString("id-ID") +
+        " · rentang " + hariIniBerapa + " hari terakhir";
+
+      var aktif = seri.filter(function (r) { return r.pv > 0 || r.uv > 0; });
+      var totalPv = seri.reduce(function (a, r) { return a + r.pv; }, 0);
+      var totalUv = seri.reduce(function (a, r) { return a + r.uv; }, 0);
+      var puncak = seri.slice().sort(function (a, b) { return b.pv - a.pv; })[0] || { tgl: "-", pv: 0 };
+      document.getElementById("r-hari").textContent = aktif.length + " dari " + hariIniBerapa;
+      document.getElementById("r-pv").textContent = aktif.length ? (totalPv / aktif.length).toFixed(1).replace(".", ",") : "0";
+      document.getElementById("r-uv").textContent = aktif.length ? (totalUv / aktif.length).toFixed(1).replace(".", ",") : "0";
+      document.getElementById("r-puncak").textContent = puncak.pv ? puncak.tgl + " (" + puncak.pv + " pv)" : "–";
+      document.getElementById("r-cta").textContent = angka(tcta);
+      document.getElementById("r-baru").textContent = angka(baru) + " / " + angka(tuv);
+    });
+
+    // 2) detail (asal, halaman, CTA, jam) — jalan setelah grafik
+    var asal = ["langsung", "google", "bing", "instagram", "facebook", "tiktok", "threads.net", "wa.me", "whatsapp", "github.com"];
+    var halaman = ["beranda", "bundle-html", "banding-html"];
+    var cta = ["hero", "nav", "finale", "bundle-5", "bundle-10", "bundle-15", "bundle-30", "finale-bundle"];
+    var jam = []; for (var h = 0; h < 24; h++) jam.push(String(h).padStart(2, "0"));
+
+    function rapikan(keys, vals) {
+      return keys.map(function (k, i) { return [k, vals[i]]; })
+                 .filter(function (r) { return r[1] > 0; })
+                 .sort(function (a, b) { return b[1] - a[1]; });
+    }
+
+    Promise.all([
+      Promise.all(asal.map(function (r) { return get("ref-" + r, paksa); })),
+      Promise.all(halaman.map(function (r) { return get("p-" + r, paksa); })),
+      Promise.all(cta.map(function (r) { return get("cta-" + r, paksa); })),
+      Promise.all(jam.map(function (r) { return get("h-" + r, paksa); }))
+    ]).then(function (v) {
+      isiTabel("t-ref", rapikan(asal, v[0]), "belum ada data asal");
+      isiTabel("t-hal", rapikan(halaman, v[1]), "belum ada data halaman");
+      isiTabel("t-cta", rapikan(cta, v[2]), "belum ada klik CTA");
+      isiTabel("t-jam", rapikan(jam, v[3]).map(function (r) { return [r[0] + ":00", r[1]]; }), "belum ada data jam");
+    });
+  }
+
+  document.querySelectorAll("[data-hari]").forEach(function (b) {
+    b.addEventListener("click", function () { hariIniBerapa = +b.dataset.hari; muat(false); });
+  });
+  // tombol default 14 hari
+  var b14 = document.querySelector('[data-hari="14"]');
+  if (b14) b14.classList.add("on");
+  document.getElementById("segarkan").addEventListener("click", function () { muat(true); });
+  muat(false);
+})();
+</script>
+</body>
+</html>

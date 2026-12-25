@@ -13,6 +13,12 @@
   var store = null;
   try { store = window.localStorage; } catch (e) {}
 
+  // opt-out staf: buka situs dengan ?kl_off=1 sekali -> browser ini tidak dihitung lagi
+  try {
+    if (/[?&]kl_off=1/.test(location.search) && store) store.setItem("kl_off", "1");
+    if (store && store.getItem("kl_off") === "1") return;
+  } catch (e) {}
+
   function hit(key) {
     if (!key || key.length < 3 || key.length > 64) return;
     var url = API + encodeURIComponent(key);
