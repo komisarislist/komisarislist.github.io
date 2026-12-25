@@ -23,12 +23,18 @@
   button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
   button:hover { border-color:#9ca3af; }
   h2 { font-size:15px; margin:26px 0 10px; }
-  .chart { display:flex; align-items:flex-end; gap:3px; height:150px; padding-top:6px; }
-  .chart .kolom { flex:1; display:flex; flex-direction:column; justify-content:flex-end;
-                  align-items:center; gap:2px; min-width:0; }
-  .chart .pv { width:100%; background:var(--accent); border-radius:2px 2px 0 0; min-height:1px; }
-  .chart .uv { width:100%; background:var(--accent2); border-radius:2px 2px 0 0; }
-  .kaki { display:flex; justify-content:space-between; color:var(--muted); font-size:11px; margin-top:6px; }
+  .chart { display:flex; align-items:flex-end; justify-content:center; gap:6px;
+           height:156px; padding-top:6px; }
+  .chart .kolom { flex:1 1 0; max-width:38px; min-width:6px; height:100%;
+                  display:flex; flex-direction:row; align-items:flex-end;
+                  justify-content:center; gap:2px; }
+  .chart .bar { flex:1 1 0; max-width:14px; border-radius:2px 2px 0 0; }
+  .chart .pv { background:var(--accent); }
+  .chart .uv { background:var(--accent2); }
+  .sumbu { display:flex; justify-content:center; gap:6px; margin-top:5px;
+           font-size:9px; color:var(--muted); }
+  .sumbu span { flex:1 1 0; max-width:38px; min-width:6px; text-align:center;
+                white-space:nowrap; overflow:hidden; }
   .legenda { display:flex; gap:16px; font-size:12px; color:var(--muted); margin-top:8px; }
   .legenda i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; }
   table { width:100%; border-collapse:collapse; font-size:13px; }
@@ -62,7 +68,7 @@
 
   <div class="kartu">
     <div class="chart" id="chart"></div>
-    <div class="kaki"><span id="awal"></span><span id="akhir"></span></div>
+    <div class="sumbu" id="sumbu"></div>
     <div class="legenda">
       <span><i style="background:var(--accent)"></i>Pageview</span>
       <span><i style="background:var(--accent2)"></i>Pengunjung unik</span>
@@ -172,13 +178,19 @@
 
   function gambar(seri) {
     var maks = Math.max.apply(null, seri.map(function (r) { return Math.max(r.pv, r.uv); }).concat([1]));
+    var TINGGI = 138;
     document.getElementById("chart").innerHTML = seri.map(function (r) {
-      return '<div class="kolom" title="' + r.tgl + ' · PV ' + r.pv + ' · unik ' + r.uv + '">' +
-             '<div class="uv" style="height:' + Math.round(r.uv / maks * 132) + 'px"></div>' +
-             '<div class="pv" style="height:' + Math.round(r.pv / maks * 132) + 'px"></div></div>';
+      var hpv = r.pv > 0 ? Math.max(2, Math.round(r.pv / maks * TINGGI)) : 0;
+      var huv = r.uv > 0 ? Math.max(2, Math.round(r.uv / maks * TINGGI)) : 0;
+      return '<div class="kolom" title="' + r.tgl + ' · pageview ' + r.pv + ' · pengunjung unik ' + r.uv + '">' +
+             '<div class="bar uv" style="height:' + huv + 'px"></div>' +
+             '<div class="bar pv" style="height:' + hpv + 'px"></div></div>';
     }).join("");
-    document.getElementById("awal").textContent = seri.length ? singkat(seri[0].tgl) : "";
-    document.getElementById("akhir").textContent = seri.length ? singkat(seri[seri.length - 1].tgl) : "";
+    var banyak = seri.length;
+    document.getElementById("sumbu").innerHTML = seri.map(function (r, i) {
+      var label = (banyak > 16 && i % 2 === 1) ? "" : singkat(r.tgl);
+      return '<span>' + label + '</span>';
+    }).join("");
   }
 
   function muat(paksa) {
@@ -209,6 +221,12 @@
       var tpv = hasil[1], tuv = hasil[2], tcta = hasil[3], baru = hasil[4];
 
       gambar(seri);
+      var aktif = seri.filter(function (r) { return r.pv > 0 || r.uv > 0; });
+      var totalPv = seri.reduce(function (a, r) { return a + r.pv; }, 0);
+      var totalUv = seri.reduce(function (a, r) { return a + r.uv; }, 0);
+      if (totalPv > tpv) tpv = totalPv;
+      if (totalUv > tuv) tuv = totalUv;
+
       var akhir = seri[seri.length - 1] || { pv: 0, uv: 0 };
       document.getElementById("k-uv").textContent = angka(akhir.uv);
       document.getElementById("k-pv").textContent = angka(akhir.pv);
@@ -216,10 +234,6 @@
       document.getElementById("k-tpv").textContent = angka(tpv);
       document.getElementById("sub").textContent = "Diperbarui " + new Date().toLocaleString("id-ID") +
         " · rentang " + hariIniBerapa + " hari terakhir";
-
-      var aktif = seri.filter(function (r) { return r.pv > 0 || r.uv > 0; });
-      var totalPv = seri.reduce(function (a, r) { return a + r.pv; }, 0);
-      var totalUv = seri.reduce(function (a, r) { return a + r.uv; }, 0);
       var puncak = seri.slice().sort(function (a, b) { return b.pv - a.pv; })[0] || { tgl: "-", pv: 0 };
       document.getElementById("r-hari").textContent = aktif.length + " dari " + hariIniBerapa;
       document.getElementById("r-pv").textContent = aktif.length ? (totalPv / aktif.length).toFixed(1).replace(".", ",") : "0";
